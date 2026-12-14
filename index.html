@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enguerrand Thomas Dhenain — Informaticien en alternance</title>
+<meta name="description" content="Enguerrand Thomas Dhenain, informaticien en alternance chez Novalys Groupe et créateur d'Orbite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --black: #0a0a0a;
+    --grey: #6b6b6b;
+    --rule: #0a0a0a;
+    --sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --pad: clamp(20px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--white); color: var(--black); font: 18px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  ::selection { background: var(--black); color: var(--white); }
+
+  .mono { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; text-transform: uppercase; }
+  .wrap { padding: 0 var(--pad); }
+
+  /* En-tête */
+  header {
+    position: sticky; top: 0; z-index: 10; background: var(--white);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .nav a { text-decoration: none; }
+  .nav ul { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a:hover, .brand:hover { text-decoration: line-through; }
+
+  /* Accueil */
+  .hero { padding-top: clamp(40px, 7vw, 96px); }
+  .hero-top { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+  h1 {
+    font-weight: 900; text-transform: uppercase;
+    font-size: clamp(52px, 12.4vw, 210px); line-height: .84; letter-spacing: -.055em;
+    margin: 0;
+  }
+  h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--black); }
+  .hero-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px;
+    margin-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(56px, 8vw, 120px);
+    align-items: end;
+  }
+  .hero-photo { grid-column: 1 / span 4; }
+  .frame { position: relative; aspect-ratio: 1; background: #ececec; border: 1px solid var(--black); }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  .frame span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 64px; letter-spacing: -.05em; }
+  .caption { display: flex; justify-content: space-between; margin-top: 10px; color: var(--grey); }
+  .hero-text { grid-column: 6 / span 7; }
+  .hero-text .prompt { margin: 0 0 20px; }
+  .hero-text .prompt::after { content: "_"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .hero-text .prompt::after { animation: none; } }
+  .statement { font-size: clamp(24px, 2.6vw, 38px); line-height: 1.18; letter-spacing: -.02em; font-weight: 400; margin: 0 0 36px; }
+  .statement b { font-weight: 800; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 16px 26px; border: 1px solid var(--black);
+    font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .04em;
+    text-decoration: none; background: var(--white); color: var(--black);
+    transition: background .15s, color .15s;
+  }
+  .btn + .btn { border-left: 0; }
+  .btn:hover, .btn.solid { background: var(--black); color: var(--white); }
+  .btn.solid:hover { background: var(--white); color: var(--black); }
+
+  /* Sections */
+  section { border-top: 1px solid var(--rule); scroll-margin-top: 60px; }
+  .head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .head .num { grid-column: 1 / span 2; }
+  .head .name { grid-column: 3 / span 10; }
+  h2 { font-weight: 800; font-size: clamp(40px, 6vw, 96px); line-height: .92; letter-spacing: -.045em; text-transform: uppercase; margin: 0; }
+  .body { padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(56px, 8vw, 120px); }
+
+  /* Orbite : bloc noir */
+  .dark { background: var(--black); color: var(--white); }
+  .dark .head { border-color: #333; }
+  .dark .btn { border-color: var(--white); background: var(--black); color: var(--white); }
+  .dark .btn:hover, .dark .btn.solid { background: var(--white); color: var(--black); }
+  .dark .btn.solid:hover { background: var(--black); color: var(--white); }
+  .orbite { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
+  .orbite-text { grid-column: 1 / span 5; }
+  .orbite-text p { color: #b5b5b5; margin: 0 0 28px; }
+  .orbite-text p.big { color: var(--white); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; letter-spacing: -.015em; }
+  .specs { list-style: none; padding: 0; margin: 0 0 36px; border-top: 1px solid #333; }
+  .specs li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #333; }
+  .specs li span:first-child { color: #8a8a8a; }
+  .orbite-shot { grid-column: 7 / span 6; margin: 0; }
+  .orbite-shot img { width: 100%; display: block; filter: grayscale(1); border: 1px solid #333; transition: filter .4s; }
+  .orbite-shot:hover img { filter: none; }
+  .orbite-shot figcaption { margin-top: 10px; color: #8a8a8a; }
+
+  /* Métier : grille façon cartels de galerie */
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid var(--rule); }
+  .cell { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 28px 24px 40px; min-height: 280px; display: flex; flex-direction: column; transition: background .15s, color .15s; }
+  .cell:hover { background: var(--black); color: var(--white); }
+  .cell:hover p { color: #b5b5b5; }
+  .cell .mono { margin-bottom: auto; }
+  .cell h3 { font-size: 26px; line-height: 1.05; letter-spacing: -.02em; font-weight: 800; margin: 48px 0 12px; }
+  .cell p { margin: 0; color: var(--grey); font-size: 16px; }
+  .grid4-wrap { padding-top: 0; }
+
+  /* Profil */
+  .profile { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+  .profile .lead { grid-column: 1 / span 7; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.18; letter-spacing: -.02em; margin: 0; }
+  .profile .side { grid-column: 9 / span 4; }
+  .profile .side p { margin: 0 0 18px; color: var(--grey); }
+
+  /* Parcours : tableau */
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .rows li:first-child { border-top: 1px solid var(--rule); }
+  .rows .when { grid-column: 1 / span 3; }
+  .rows h3 { grid-column: 4 / span 4; margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+  .rows .where { grid-column: 8 / span 5; margin: 0; color: var(--grey); }
+
+  /* Compétences : terminal noir et blanc */
+  .term { border: 1px solid var(--black); }
+  .term-bar { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--black); }
+  .term-body { padding: 28px 24px 32px; font-family: var(--mono); font-size: 15px; line-height: 1.9; overflow-x: auto; }
+  .term-body .k { display: inline-block; min-width: 11ch; color: var(--grey); }
+  .term-body .c { font-weight: 500; }
+  .term-body .gap { height: 18px; }
+
+  /* Contact */
+  .contact { padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(56px, 8vw, 120px); }
+  .mail {
+    display: block; font-weight: 800; text-decoration: none;
+    font-size: clamp(22px, 5.2vw, 84px); line-height: 1; letter-spacing: -.045em;
+    word-break: break-all; margin: 24px 0 48px;
+  }
+  .mail:hover { -webkit-text-stroke: 1.5px var(--white); color: transparent; }
+
+  footer { border-top: 1px solid #333; background: var(--black); color: #8a8a8a; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .hero-grid > *, .orbite > *, .profile > * { grid-column: 1 / -1 !important; }
+    .hero-photo { max-width: 260px; }
+    .head .num { grid-column: 1 / -1; }
+    .head .name { grid-column: 1 / -1; }
+    .grid4 { grid-template-columns: 1fr 1fr; }
+    .cell { min-height: 220px; }
+    .rows li > * { grid-column: 1 / -1 !important; }
+    .rows li { gap: 6px; }
+  }
+  @media (max-width: 560px) {
+    .grid4 { grid-template-columns: 1fr; }
+    .cell { min-height: 0; }
+    .cell h3 { margin-top: 28px; }
+    .term-body { font-size: 13px; padding: 20px 16px; }
+    .term-body .k { min-width: 10ch; }
+    .hero-top { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav mono" aria-label="Navigation principale">
+    <a class="brand" href="#top">E.T.D.</a>
+    <ul>
+      <li><a href="#orbite">Orbite</a></li>
+      <li><a href="#metier">Métier</a></li>
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#competences">Compétences</a></li>
+    </ul>
+    <a href="#contact">Contact ↓</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Accueil -->
+  <div class="wrap hero">
+    <div class="hero-top mono">
+      <span>Informaticien en alternance</span>
+      <span>Poitiers, France</span>
+    </div>
+    <h1>Enguerrand<br><span class="outline">Thomas</span><br>Dhenain</h1>
+
+    <div class="hero-grid">
+      <figure class="hero-photo" style="margin:0">
+        <div class="frame">
+          <span aria-hidden="true">ETD</span>
+          <!-- Mets ta photo dans site/photo.jpg -->
+          <img src="photo.jpg" alt="Portrait d'Enguerrand Thomas Dhenain" onerror="this.remove()">
+        </div>
+        <figcaption class="caption mono"><span>Portrait</span><span>2026</span></figcaption>
+      </figure>
+      <div class="hero-text">
+        <p class="prompt mono">$ whoami</p>
+        <p class="statement">Je m'occupe des <b>postes</b>, des <b>systèmes</b> et du <b>support</b> chez Novalys Groupe. À côté, j'ai créé <b>Orbite</b>, une application de bureau.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#contact">Me contacter →</a>
+          <a class="btn" href="cv.pdf" download>Mon CV ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orbite -->
+  <section id="orbite" class="dark">
+    <div class="wrap head">
+      <span class="num mono">(01) Projet perso</span>
+      <h2 class="name">J'ai créé Orbite</h2>
+    </div>
+    <div class="wrap body orbite">
+      <div class="orbite-text">
+        <p class="big">Une application qui range tes projets, tes notes et tes tâches dans une constellation vivante.</p>
+        <p>Claude, ChatGPT ou une IA locale aident à faire avancer chaque projet, et tout reste sur l'ordinateur. Conçue et développée par moi, de l'idée à la version 1.4.</p>
+        <ul class="specs mono">
+          <li><span>Type</span><span>Application de bureau</span></li>
+          <li><span>Systèmes</span><span>Windows · macOS · Linux</span></li>
+          <li><span>Version</span><span>1.4</span></li>
+          <li><span>Prix</span><span>Gratuit</span></li>
+        </ul>
+        <div class="ctas">
+          <a class="btn solid" href="https://enguerrandthomasdhenain.github.io/Orbite/" target="_blank" rel="noopener">Voir le site d'Orbite ↗</a>
+        </div>
+      </div>
+      <figure class="orbite-shot">
+        <img src="img/orbite.jpg" alt="Capture d'Orbite : les projets affichés en constellation">
+        <figcaption class="mono">Fig. 1 — Orbite, vue constellation</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Métier -->
+  <section id="metier">
+    <div class="wrap head">
+      <span class="num mono">(02) Au quotidien</span>
+      <h2 class="name">Ce que je fais</h2>
+    </div>
+    <div class="grid4">
+      <article class="cell">
+        <span class="mono">01 / Postes</span>
+        <h3>Installation de postes</h3>
+        <p>Préparer, installer et configurer les postes de travail, sous Windows comme sur Mac.</p>
+      </article>
+      <article class="cell">
+        <span class="mono">02 / Support</span>
+        <h3>Support utilisateur</h3>
+        <p>Aider les équipes : comprendre le problème, le diagnostiquer, le régler.</p>
+      </article>
+      <article class="cell">
+        <span class="mono">03 / Parc</span>
+        <h3>Maintenance du parc</h3>
+        <p>Suivre et entretenir le parc informatique pour que tout continue de tourner.</p>
+      </article>
+      <article class="cell">
+        <span class="mono">04 / Formation</span>
+        <h3>Réseau &amp; cybersécurité</h3>
+        <p>Les bases apprises en Bac Pro CIEL, pour comprendre ce qui se passe derrière les postes.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Profil + parcours -->
+  <section id="profil">
+    <div class="wrap head">
+      <span class="num mono">(03) Profil</span>
+      <h2 class="name">Curieux de tout comprendre</h2>
+    </div>
+    <div class="wrap body">
+      <div class="profile">
+        <p class="lead">Je prépare un Bac Pro CIEL en alternance. Ce qui m'attire : les systèmes, l'écosystème Apple et la cybersécurité.</p>
+        <div class="side">
+          <p>C'est ma première expérience professionnelle : j'y apprends le métier autant que la vie d'une entreprise.</p>
+          <p>J'apprends vite, j'aime mettre les mains dedans et surtout être utile aux équipes.</p>
+        </div>
+      </div>
+      <ol class="rows" style="margin-top: clamp(48px, 6vw, 96px)">
+        <li>
+          <span class="when mono">Depuis sept. 2025</span>
+          <h3>Informaticien en alternance</h3>
+          <p class="where">Novalys Groupe — support, maintenance du parc, postes Windows et Mac.</p>
+        </li>
+        <li>
+          <span class="when mono">En parallèle</span>
+          <h3>Créateur d'Orbite</h3>
+          <p class="where">Projet personnel — conception et développement d'une application de bureau.</p>
+        </li>
+        <li>
+          <span class="when mono">En cours</span>
+          <h3>Bac Pro CIEL</h3>
+          <p class="where">Lycée Saint François d'Assise, La Roche-sur-Yon — Cybersécurité, Informatique et réseaux, Électronique.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Compétences -->
+  <section id="competences">
+    <div class="wrap head">
+      <span class="num mono">(04) Compétences</span>
+      <h2 class="name">Boîte à outils</h2>
+    </div>
+    <div class="wrap body">
+      <div class="term">
+        <div class="term-bar mono"><span>enguerrand — zsh</span><span>■ □ □</span></div>
+        <div class="term-body">
+          <div class="c">$ skills --list</div>
+          <div><span class="k">systèmes</span>Windows · macOS · iOS</div>
+          <div><span class="k">postes</span>installation · configuration</div>
+          <div><span class="k">support</span>assistance utilisateur</div>
+          <div><span class="k">dépannage</span>diagnostic · résolution</div>
+          <div><span class="k">parc</span>gestion · maintenance</div>
+          <div><span class="k">réseau</span>notions (en formation)</div>
+          <div><span class="k">sécurité</span>notions (en formation)</div>
+          <div class="gap"></div>
+          <div class="c">$ langues</div>
+          <div><span class="k">français</span>natif</div>
+          <div><span class="k">anglais</span>technique</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="dark">
+    <div class="wrap head">
+      <span class="num mono">(05) Contact</span>
+      <h2 class="name">Travaillons ensemble</h2>
+    </div>
+    <div class="wrap contact">
+      <p class="mono" style="color:#8a8a8a; margin:0">Une question, une opportunité, un projet ? Je réponds vite.</p>
+      <a class="mail" href="mailto:enguerrandthomasdhenainpro@gmail.com">enguerrandthomasdhenainpro@gmail.com</a>
+      <div class="ctas">
+        <a class="btn solid" href="https://www.linkedin.com/in/enguerrand-thomas-dhenain-348553371" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="cv.pdf" download>Mon CV ↓</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono"><span>© 2026 Enguerrand Thomas Dhenain</span><a href="#top">Haut ↑</a></div>
+</footer>
+</body>
+</html>
