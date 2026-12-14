@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enguerrand Thomas Dhenain — Informaticien en alternance</title>
-<meta name="description" content="Enguerrand Thomas Dhenain, informaticien en alternance chez Novalys Groupe et créateur d'Orbite.">
+<meta name="description" content="Enguerrand Thomas Dhenain, alternant informaticien chez Novalys Groupe : flottes Apple, Microsoft 365 et support. Créateur d'Orbite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -46,7 +46,13 @@
     font-size: clamp(52px, 12.4vw, 210px); line-height: .84; letter-spacing: -.055em;
     margin: 0;
   }
-  h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--black); }
+  /* Contour tracé avec des ombres : seul le contour extérieur des lettres apparaît */
+  h1 .outline {
+    color: var(--white); letter-spacing: -.035em;
+    text-shadow:
+      1.5px 0 var(--black), -1.5px 0 var(--black), 0 1.5px var(--black), 0 -1.5px var(--black),
+      1px 1px var(--black), -1px -1px var(--black), 1px -1px var(--black), -1px 1px var(--black);
+  }
   .hero-grid {
     display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px;
     margin-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(56px, 8vw, 120px);
@@ -204,7 +210,7 @@
       </figure>
       <div class="hero-text">
         <p class="prompt mono">$ whoami</p>
-        <p class="statement">Je m'occupe des <b>postes</b>, des <b>systèmes</b> et du <b>support</b> chez Novalys Groupe. À côté, j'ai créé <b>Orbite</b>, une application de bureau.</p>
+        <p class="statement">Je gère les <b>flottes Apple</b>, l'administration <b>Microsoft 365</b> et le <b>support</b> chez Novalys Groupe. À côté, j'ai créé <b>Orbite</b>, une application de bureau.</p>
         <div class="ctas">
           <a class="btn solid" href="#contact">Me contacter →</a>
           <a class="btn" href="cv.pdf" download>Mon CV ↓</a>
@@ -248,24 +254,24 @@
     </div>
     <div class="grid4">
       <article class="cell">
-        <span class="mono">01 / Postes</span>
-        <h3>Installation de postes</h3>
-        <p>Préparer, installer et configurer les postes de travail, sous Windows comme sur Mac.</p>
+        <span class="mono">01 / Apple</span>
+        <h3>Flottes Apple</h3>
+        <p>Déploiement et gestion des iPhone et des Mac via Apple Business Manager et Intune (ADE/VPP, Platform SSO).</p>
       </article>
       <article class="cell">
-        <span class="mono">02 / Support</span>
-        <h3>Support utilisateur</h3>
-        <p>Aider les équipes : comprendre le problème, le diagnostiquer, le régler.</p>
+        <span class="mono">02 / Microsoft 365</span>
+        <h3>Administration Microsoft 365</h3>
+        <p>Exchange Online, Entra ID, SharePoint et OneDrive, gestion des licences et des comptes.</p>
       </article>
       <article class="cell">
         <span class="mono">03 / Parc</span>
-        <h3>Maintenance du parc</h3>
-        <p>Suivre et entretenir le parc informatique pour que tout continue de tourner.</p>
+        <h3>Gestion du parc</h3>
+        <p>Inventaire et suivi des iPhone, Mac et PC sur l'ensemble des entités du groupe.</p>
       </article>
       <article class="cell">
-        <span class="mono">04 / Formation</span>
-        <h3>Réseau &amp; cybersécurité</h3>
-        <p>Les bases apprises en Bac Pro CIEL, pour comprendre ce qui se passe derrière les postes.</p>
+        <span class="mono">04 / Support</span>
+        <h3>Support utilisateur</h3>
+        <p>Accompagner les utilisateurs au quotidien : comprendre le problème, le diagnostiquer, le régler.</p>
       </article>
     </div>
   </section>
@@ -278,7 +284,7 @@
     </div>
     <div class="wrap body">
       <div class="profile">
-        <p class="lead">Je prépare un Bac Pro CIEL en alternance. Ce qui m'attire : les systèmes, l'écosystème Apple et la cybersécurité.</p>
+        <p class="lead">Spécialisé dans l'écosystème Apple en entreprise, j'accompagne la gestion du parc et le support d'un groupe multi-entités, tout en préparant un Bac Pro CIEL.</p>
         <div class="side">
           <p>C'est ma première expérience professionnelle : j'y apprends le métier autant que la vie d'une entreprise.</p>
           <p>J'apprends vite, j'aime mettre les mains dedans et surtout être utile aux équipes.</p>
@@ -288,7 +294,7 @@
         <li>
           <span class="when mono">Depuis sept. 2025</span>
           <h3>Informaticien en alternance</h3>
-          <p class="where">Novalys Groupe — support, maintenance du parc, postes Windows et Mac.</p>
+          <p class="where">Novalys Groupe, Poitiers (RP France, Les Complices, Securion) — flottes Apple, Microsoft 365, parc et support.</p>
         </li>
         <li>
           <span class="when mono">En parallèle</span>
@@ -315,11 +321,11 @@
         <div class="term-bar mono"><span>enguerrand — zsh</span><span>■ □ □</span></div>
         <div class="term-body">
           <div class="c">$ skills --list</div>
-          <div><span class="k">systèmes</span>Windows · macOS · iOS</div>
-          <div><span class="k">postes</span>installation · configuration</div>
-          <div><span class="k">support</span>assistance utilisateur</div>
-          <div><span class="k">dépannage</span>diagnostic · résolution</div>
-          <div><span class="k">parc</span>gestion · maintenance</div>
+          <div><span class="k">apple</span>Apple Business Manager · Intune · ADE/VPP · Platform SSO</div>
+          <div><span class="k">m365</span>Exchange Online · Entra ID · SharePoint · OneDrive</div>
+          <div><span class="k">systèmes</span>macOS · iOS · Windows</div>
+          <div><span class="k">parc</span>inventaire · licences · comptes</div>
+          <div><span class="k">support</span>assistance · diagnostic · dépannage</div>
           <div><span class="k">réseau</span>notions (en formation)</div>
           <div><span class="k">sécurité</span>notions (en formation)</div>
           <div class="gap"></div>
